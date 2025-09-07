@@ -1,0 +1,25 @@
+  <form [formGroup]="structureForm" (ngSubmit)="saveStructure()">
+    <mat-card>
+      <mat-card-header>
+        <h2>Ajout d'une structure</h2>
+      </mat-card-header>
+      <mat-card-content class="scroll-container">
+
+        <mat-form-field>
+          <mat-label>Nom de la structure</mat-label>
+          <input matInput formControlName="nom" placeholder="Ex. Ministère de la justice">
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Code</mat-label>
+          <input matInput formControlName="code" placeholder="Ex. MJDHRI">
+        </mat-form-field>
+      </mat-card-content>
+      <mat-card-actions>
+        <button type="submit" mat-raised-button color="primary">Enregistrer</button>
+        <button type="button" mat-raised-button color="warn" (click)="closepopup()">Annuler</button>
+      </mat-card-actions>
+    </mat-card>
+  </form>
+
+

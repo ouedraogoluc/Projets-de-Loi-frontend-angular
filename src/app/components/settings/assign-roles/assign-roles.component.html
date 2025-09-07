@@ -1,0 +1,24 @@
+<mat-card>
+  <mat-card-header>
+    <h2>Liste des rôles</h2>
+  </mat-card-header>
+  <mat-card-content>
+    <div *ngIf="user">
+      <h2>Assigner des rôles à {{ user.first_name }} {{ user.last_name }}</h2>
+
+      <!-- Liste des rôles avec des cases à cocher Angular Material -->
+      <mat-selection-list>
+        <mat-list-option *ngFor="let role of roles"
+                         [selected]="selectedRoleIds.includes(role.id ?? -1)"
+                         (click)="onRoleChange(role.id ?? -1)">
+          {{ role.name }}
+        </mat-list-option>
+      </mat-selection-list>
+
+      <!-- Bouton pour assigner les rôles -->
+      <button mat-raised-button color="primary" (click)="assignRoles()">
+        Assigner les rôles
+      </button>
+    </div>
+  </mat-card-content>
+</mat-card>

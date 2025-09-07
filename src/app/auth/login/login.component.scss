@@ -1,0 +1,118 @@
+.login-wrapper {
+  background-image: url('../../../assets/newArmoirieBf.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh; /* Prend toute la hauteur de l'écran */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-container {
+  background: rgba(255, 255, 255, 0.9); /* Ajoute un effet de transparence */
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+button[mat-raised-button] {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.error-message {
+  margin-top: 20px;
+  text-align: center;
+}
+
+// change-password.component.scss
+
+/* Conteneur principal */
+mat-card {
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 2rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+
+  /* En-tête */
+  mat-card-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #3f51b5; // Couleur principale
+    }
+  }
+
+  /* Contenu */
+  mat-card-content {
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+
+      /* Champs de formulaire */
+      mat-form-field {
+        width: 100%;
+
+        /* Style des labels */
+        mat-label {
+          color: #3f51b5; // Couleur principale
+        }
+
+        /* Style des inputs */
+        input {
+          font-size: 1rem;
+        }
+
+        /* Style des erreurs */
+        mat-error {
+          font-size: 0.875rem;
+          color: #f44336; // Couleur d'erreur
+        }
+      }
+
+      /* Bouton de soumission */
+      button[type="submit"] {
+        margin-top: 1rem;
+        background-color: #3f51b5; // Couleur principale
+        color: white;
+        font-size: 1rem;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        transition: background-color 0.3s ease;
+
+        &:hover {
+          background-color: #303f9f; // Couleur au survol
+        }
+
+        &:disabled {
+          background-color: #9fa8da; // Couleur désactivée
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+}
+
+/* Messages de confirmation ou d'erreur */
+.mat-snack-bar-container {
+  &.success {
+    background-color: #4caf50; // Couleur de succès
+    color: white;
+  }
+
+  &.error {
+    background-color: #f44336; // Couleur d'erreur
+    color: white;
+  }
+}

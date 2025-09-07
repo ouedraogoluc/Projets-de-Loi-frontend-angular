@@ -1,0 +1,88 @@
+<form [formGroup]="userForm" (ngSubmit)="saveUser()">
+  <mat-card>
+    <mat-card-header>
+      <h2>Inscription d'un utilisateur</h2>
+    </mat-card-header>
+    <mat-card-content class="scroll-container">
+      <mat-form-field>
+        <mat-label>Prénom</mat-label>
+        <input matInput formControlName="first_name" />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Nom</mat-label>
+        <input matInput formControlName="last_name" />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Téléphone</mat-label>
+        <input matInput type="tel" formControlName="phone" />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Mot de passe</mat-label>
+        <input matInput type="password" formControlName="password" />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Fonction</mat-label>
+        <input matInput formControlName="fonction" />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Rôle</mat-label>
+        <mat-select formControlName="role_id">
+          <mat-option *ngFor="let role of roles" [value]="role.id">{{
+            role.name
+          }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Structure</mat-label>
+        <mat-select formControlName="structure_id">
+          <mat-option
+            *ngFor="let structure of structures"
+            [value]="structure.id"
+          >
+            {{ structure.nom }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Service</mat-label>
+        <mat-select
+          formControlName="service_id"
+          [disabled]="!userForm.get('structure_id')?.value"
+        >
+          <mat-option
+            *ngFor="let service of filteredServices"
+            [value]="service.id"
+          >
+            {{ service.nom }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button type="submit" mat-raised-button color="primary">
+        Enregistrer
+      </button>
+      <button
+        type="button"
+        mat-raised-button
+        color="warn"
+        (click)="closepopup()"
+      >
+        Annuler
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</form>

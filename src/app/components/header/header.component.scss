@@ -1,0 +1,75 @@
+// .custom-toolbar {
+//   background-color: #f0f0f0; /* Couleur de fond */
+//   border-radius: 10px; /* Bordures arrondies */
+//   box-shadow: 5px 5px 10px #b9b9b9, -5px -5px 10px #ffffff; /* Effet neumorphism */
+//   padding: 0 20px; /* Espacement interne */
+//   margin: 10px; /* Marge extérieure */
+// }
+
+.logo {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+
+  .app-name {
+    margin-left: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: black;
+  }
+}
+
+.example-spacer {
+  flex: 1 1 auto;
+}
+
+.notification-icon {
+  color: black;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.2); /* Effet de zoom au survol */
+  }
+}
+
+.profile-menu {
+  display: flex;
+  align-items: center;
+
+  button {
+    display: flex;
+    align-items: center;
+    color: black;
+
+    mat-icon {
+      margin-right: 5px;
+    }
+  }
+}
+
+.neumorphic-button {
+  background-color: #f0f0f0;
+  border-radius: 10px;
+  box-shadow: 5px 5px 10px #b9b9b9, -5px -5px 10px #ffffff;
+  transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
+
+  &:hover {
+    box-shadow: 6px 6px 10px #b9b9b9, -6px -6px 10px #ffffff;
+    transform: scale(1.05); /* Effet de zoom au survol */
+  }
+}
+
+/* Styles pour le menu déroulant */
+.mat-menu-panel {
+  background-color: #f0f0f0;
+  border-radius: 10px;
+  box-shadow: 5px 5px 10px #b9b9b9, -5px -5px 10px #ffffff;
+
+  .mat-menu-item {
+    color: black;
+
+    &:hover {
+      background-color: #e0e0e0;
+    }
+  }
+}

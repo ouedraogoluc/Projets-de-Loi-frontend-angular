@@ -1,0 +1,35 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>{{ title }}</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <form [formGroup]="serviceForm" (ngSubmit)="saveService()">
+      <mat-form-field appearance="outline">
+        <mat-label>Nom</mat-label>
+        <input matInput formControlName="nom" placeholder="Ex. Service des Finances" required>
+        <mat-error *ngIf="serviceForm.get('nom')?.hasError('required')">Nom is required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Code</mat-label>
+        <input matInput formControlName="code" placeholder="Ex. SF001" required>
+        <mat-error *ngIf="serviceForm.get('code')?.hasError('required')">Code is required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Structure</mat-label>
+        <mat-select formControlName="structure_id" required>
+          <mat-option *ngFor="let structure of structures" [value]="structure.id">
+            {{ structure.nom }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="serviceForm.get('structure_id')?.hasError('required')">Structure is required</mat-error>
+      </mat-form-field>
+
+      <mat-card-actions>
+        <button mat-raised-button color="primary" type="submit" [disabled]="serviceForm.invalid">Enregistré</button>
+        <button mat-raised-button color="warn" type="button" (click)="close()">Cancel</button>
+      </mat-card-actions>
+    </form>
+  </mat-card-content>
+</mat-card>

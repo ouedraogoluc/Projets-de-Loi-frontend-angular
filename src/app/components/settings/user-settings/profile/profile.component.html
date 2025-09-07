@@ -1,0 +1,25 @@
+<!-- profile.component.html -->
+
+<mat-card *ngIf="user">
+  <mat-card-header>
+    <h2>Mon Profil</h2>
+  </mat-card-header>
+  <mat-card-content>
+    <!-- Afficher les informations de l'utilisateur -->
+    <p><strong>Nom :</strong> {{ user.last_name }}</p>
+    <p><strong>Prénom :</strong> {{ user.first_name }}</p>
+    <p><strong>Email :</strong> {{ user.email }}</p>
+    <!-- <p><strong>Structure :</strong> {{ user.structure?.nom || 'Inconnu' }}</p> -->
+    <p><strong>Fonction :</strong> {{ user.fonction }}</p>
+    <!-- <p><strong>Service :</strong> {{ user.service }}</p> -->
+    <!-- <p><strong>Rôle :</strong> {{ getRoleNames(user.roles) }}</p> -->
+
+    <!-- Bouton pour modifier le profil -->
+    <!-- <button mat-raised-button color="primary" (click)="editProfile()">
+      <mat-icon>edit</mat-icon>
+      Modifier mon profil
+    </button> -->
+  </mat-card-content>
+</mat-card>
+
+<p *ngIf="!user">Chargement du profil...</p>

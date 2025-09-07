@@ -1,0 +1,38 @@
+<!-- header.component.html -->
+
+<mat-toolbar class="custom-toolbar">
+  <!-- Logo ou titre -->
+  <div class="logo">
+    <span class="app-name">Transmissions des Lois</span>
+  </div>
+
+  <!-- Espace flexible -->
+  <span class="example-spacer"></span>
+
+  <!-- Bouton de notifications -->
+  <button mat-icon-button class="notification-icon" aria-label="Notification icon button">
+    <mat-icon>notifications</mat-icon>
+  </button>
+
+  <!-- Menu de profil avec dropdown -->
+  <div class="profile-menu">
+    <button mat-button [matMenuTriggerFor]="profileMenu" class="neumorphic-button">
+      <mat-icon>account_circle</mat-icon>
+      <span>Profil</span>
+    </button>
+    <mat-menu #profileMenu="matMenu">
+      <button mat-menu-item (click)="Profile()">
+        <mat-icon>person</mat-icon>
+        <span>Mon Profil</span>
+      </button>
+      <button mat-menu-item (click)="changePassword()">
+        <mat-icon>lock</mat-icon>
+        <span>Changer mot de passe</span>
+      </button>
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Déconnexion</span>
+      </button>
+    </mat-menu>
+  </div>
+</mat-toolbar>

@@ -1,0 +1,41 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "LUC",
+      "doj": "2025-03-12T14:06:46.165Z",
+      "role": "operator",
+      "salary": "200",
+      "username": "admin",
+      "password": "admin"
+    },
+    {
+      "id": "2",
+      "name": "DARGA Jack",
+      "doj": "2025-03-21T00:00:00.000Z",
+      "role": "operator",
+      "salary": "300000",
+       "username": "user",
+      "password": "user123"
+    },
+    {
+      "id": "3",
+      "name": "SS",
+      "doj": "2025-03-13T14:06:55.091Z",
+      "role": "operator",
+      "salary": "0222",
+       "username": "user",
+      "password": "user123"
+    },
+    {
+      "id": "7",
+      "name": "ZANGO",
+      "doj": "2025-03-13T14:31:19.049Z",
+      "role": "operator",
+      "salary": "0394",
+       "username": "user",
+      "password": "user123"
+    }
+  ]
+}
+

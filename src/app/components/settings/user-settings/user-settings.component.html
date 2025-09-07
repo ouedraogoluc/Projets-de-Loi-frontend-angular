@@ -1,0 +1,112 @@
+<mat-card>
+  <mat-card-header>
+    <h2>Liste des Utilisateurs</h2>
+    <button mat-raised-button color="primary" (click)="AddUser()">
+      Ajouter un utilisateur
+    </button>
+  </mat-card-header>
+  <mat-card-content>
+    <!-- Ajouter un champ de recherche -->
+    <mat-form-field appearance="outline">
+      <mat-label>Rechercher un utilisateur</mat-label>
+      <input
+        matInput
+        placeholder="Ex. Luc Ouedraogo"
+        (input)="applyFilter($event)"
+      />
+    </mat-form-field>
+
+    <!-- Tableau avec pagination et tri -->
+    <div class="table-container">
+      <table mat-table [dataSource]="dataSource" matSort>
+        <!-- Colonne ID -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+          <td mat-cell *matCellDef="let user">{{ user.id }}</td>
+        </ng-container>
+
+        <!-- Colonne Email -->
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+          <td mat-cell *matCellDef="let user">{{ user.email }}</td>
+        </ng-container>
+
+        <!-- Colonne Prénom -->
+        <ng-container matColumnDef="first_name">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Prénom</th>
+          <td mat-cell *matCellDef="let user">{{ user.first_name }}</td>
+        </ng-container>
+
+        <!-- Colonne Nom -->
+        <ng-container matColumnDef="last_name">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Nom</th>
+          <td mat-cell *matCellDef="let user">{{ user.last_name }}</td>
+        </ng-container>
+
+        <!-- Colonne Structure -->
+        <ng-container matColumnDef="structure">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Structure</th>
+          <td mat-cell *matCellDef="let user">
+            {{ user.structure?.nom || "Inconnu" }}
+          </td>
+        </ng-container>
+
+        <!-- Colonne Fonction -->
+        <ng-container matColumnDef="fonction">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Fonction</th>
+          <td mat-cell *matCellDef="let user">{{ user.fonction }}</td>
+        </ng-container>
+
+
+        <!-- Colonne Service -->
+        <ng-container matColumnDef="service">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Service</th>
+          <td mat-cell *matCellDef="let user">{{ getServiceName(user.service_id) }}</td>
+        </ng-container>
+
+     
+        <!-- Colonne Rôle -->
+        <ng-container matColumnDef="role">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Rôle</th>
+          <td mat-cell *matCellDef="let user">
+            {{ getRoleNames(user.roles) }}
+          </td>
+        </ng-container>
+
+        <!-- Colonne Action -->
+        <ng-container matColumnDef="action">
+          <th mat-header-cell *matHeaderCellDef>Action</th>
+          <td mat-cell *matCellDef="let user">
+            <button mat-button [matMenuTriggerFor]="menuActions">Detail</button>
+            <mat-menu #menuActions="matMenu">
+              <button mat-menu-item (click)="EditUser(user.id)">
+                ✏ Modifier
+              </button>
+              <button mat-menu-item (click)="DeleteUser(user.id)">
+                🗑 Supprimer
+              </button>
+              <button mat-menu-item (click)="assignPermissions(user?.id)">
+                🔑 Assigner des permissions
+              </button>
+              <button mat-menu-item (click)="generatePassword(user.id)">🔐 Générer un mot de passe</button>
+            </mat-menu>
+          </td>
+        </ng-container>
+
+        <!-- En-tête du tableau -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <!-- Lignes du tableau -->
+        <tr
+          mat-row
+          *matRowDef="let row; columns: displayedColumns"
+          class="table-row"
+        ></tr>
+      </table>
+    </div>
+    <!-- Pagination -->
+    <mat-paginator
+      [pageSizeOptions]="[5, 10, 20]"
+      showFirstLastButtons
+    ></mat-paginator>
+  </mat-card-content>
+</mat-card>

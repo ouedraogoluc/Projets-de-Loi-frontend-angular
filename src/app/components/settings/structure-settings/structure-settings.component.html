@@ -1,0 +1,69 @@
+<mat-card>
+  <mat-card-header>
+    <h2>Liste des structures</h2>
+    <button mat-raised-button color="primary" (click)="AddStructure()">
+      Ajouter une structure
+    </button>
+  </mat-card-header>
+  <mat-card-content>
+    <!-- Champ de recherche -->
+    <mat-form-field appearance="outline">
+      <mat-label>Rechercher une structure</mat-label>
+      <input
+        matInput
+        placeholder="Ex. Ministère de la justice"
+        (input)="applyFilter($event)"
+      />
+    </mat-form-field>
+
+    <!-- Tableau avec pagination et tri -->
+    <div class="table-container">
+      <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
+        <!-- Colonne ID -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Structure Id</th>
+          <td mat-cell *matCellDef="let element">{{ element.id }}</td>
+        </ng-container>
+
+        <!-- Colonne Nom -->
+        <ng-container matColumnDef="nom">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Nom</th>
+          <td mat-cell *matCellDef="let element">{{ element.nom }}</td>
+        </ng-container>
+
+        <!-- Colonne Code -->
+        <ng-container matColumnDef="code">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Code</th>
+          <td mat-cell *matCellDef="let element">{{ element.code }}</td>
+        </ng-container>
+
+        <!-- Colonne Action -->
+        <ng-container matColumnDef="action">
+          <th mat-header-cell *matHeaderCellDef>Action</th>
+          <td mat-cell *matCellDef="let element">
+            <button mat-button [matMenuTriggerFor]="menuActions">Détail</button>
+            <mat-menu #menuActions="matMenu">
+              <button mat-menu-item (click)="EditStructure(element.id)">
+                ✏ Modifier
+              </button>
+              <button mat-menu-item (click)="DeleteStructure(element.id)">
+                🗑 Supprimer
+              </button>
+            </mat-menu>
+          </td>
+        </ng-container>
+
+        <!-- En-tête du tableau -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <!-- Lignes du tableau -->
+        <tr mat-row *matRowDef="let row; columns: displayedColumns" class="table-row"></tr>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <mat-paginator
+      [pageSizeOptions]="[5, 10, 20]"
+      showFirstLastButtons
+    ></mat-paginator>
+  </mat-card-content>
+</mat-card>

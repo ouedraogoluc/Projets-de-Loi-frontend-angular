@@ -1,0 +1,24 @@
+<mat-card>
+  <mat-card-header>
+    <h2>Liste des rôles</h2>
+  </mat-card-header>
+  <mat-card-content>
+    <div *ngIf="role">
+      <h2>Assigner des permissions au rôle {{ role.name }}</h2>
+
+      <!-- Liste des permissions avec des cases à cocher Angular Material -->
+      <mat-selection-list>
+        <mat-list-option *ngFor="let permission of permissions"
+                         [selected]="selectedPermissionIds.includes(permission.id ?? -1)"
+                         (click)="onPermissionChange(permission.id ?? -1)">
+          {{ permission.name }}
+        </mat-list-option>
+      </mat-selection-list>
+
+      <!-- Bouton pour assigner les permissions -->
+      <button mat-raised-button color="primary" (click)="assignPermissions()">
+        Assigner les permissions
+      </button>
+    </div>
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,17 @@
+.mdc-card{
+  margin: 2%;
+}
+.mdc-button{
+  margin: 2px;
+}
+
+mat-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+}
+
+mat-card-header button {
+  margin-bottom: 16px;
+}

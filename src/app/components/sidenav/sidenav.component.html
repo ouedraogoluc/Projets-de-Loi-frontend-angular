@@ -1,0 +1,159 @@
+<div class="sidebar shadow-sm" [ngClass]="{ 'showSidebar': isSidebarVisible, 'hideSidebar': !isSidebarVisible }" [@fadeInOut]>
+  <!-- Logo -->
+  <span class="text-primary d-flex my-4 justify-content-center">
+    <img src="../../../assets/newArmoirieBf.jpg" width="100" height="80" alt="Logo">
+  </span>
+
+  <!-- Menu principal -->
+  <ul>
+    <li>
+      <a routerLink="dashboard" routerLinkActive="active">
+        <span class="menu-icon material-icons">dashboard</span>
+        <span class="menu-text">Dashboard</span>
+      </a>
+    </li>
+    <li>
+      <a routerLink="employee" routerLinkActive="active">
+        <span class="menu-icon material-icons">people</span>
+        <span class="menu-text">Employés</span>
+      </a>
+    </li>
+
+    <li>
+      <a (click)="toggleSubmenu()" [ngClass]="{ 'active': isSubmenuOpen }">
+        <span class="menu-icon material-icons">folder</span>
+        <span class="menu-text">Documents</span>
+        <span class="menu-arrow material-icons">
+          {{ isSubmenuOpen ? 'expand_less' : 'expand_more' }}
+        </span>
+      </a>
+      <!-- Sous-menu -->
+      <ul class="sub-menu" *ngIf="isSubmenuOpen">
+        <li>
+          <a routerLink="lois" routerLinkActive="active">
+            <span class="menu-icon material-icons">description</span>
+            <span class="menu-text">Tous les Lois</span>
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="lois" routerLinkActive="active">
+            <span class="menu-icon material-icons">description</span>
+            <span class="menu-text">Lois en creation</span>
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="lois" routerLinkActive="active">
+            <span class="menu-icon material-icons">description</span>
+            <span class="menu-text">Lois Transmis a SG/MJDHRI</span>
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="lois" routerLinkActive="active">
+            <span class="menu-icon material-icons">description</span>
+            <span class="menu-text">Lois affecté a DGRI/MJDHRI</span>
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="lois" routerLinkActive="active">
+            <span class="menu-icon material-icons">description</span>
+            <span class="menu-text">Lois affecté a DRIP/MJDHRI</span>
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="lois" routerLinkActive="active">
+            <span class="menu-icon material-icons">description</span>
+            <span class="menu-text">Lois affecté Cabinet du Ministre/MJDHRI</span>
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="lois" routerLinkActive="active">
+            <span class="menu-icon material-icons">description</span>
+            <span class="menu-text">Lois Transmis au Cabinet du Premier Ministre</span>
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="lois" routerLinkActive="active">
+            <span class="menu-icon material-icons">description</span>
+            <span class="menu-text">Lois Transmis au commissaire du gouvernement</span>
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="lois" routerLinkActive="active">
+            <span class="menu-icon material-icons">description</span>
+            <span class="menu-text">Lois Transmis a ALT</span>
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="lois" routerLinkActive="active">
+            <span class="menu-icon material-icons">description</span>
+            <span class="menu-text">Lois Cloturés</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/reports" routerLinkActive="active">
+            <span class="menu-icon material-icons">article</span>
+            <span class="menu-text">Rapports</span>
+          </a>
+        </li>
+      </ul>
+    </li>
+
+    <li>
+      <a (click)="toggleSettingsSubmenu()" [ngClass]="{ 'active': isSettingsSubmenuOpen }">
+        <span class="menu-icon material-icons">settings</span>
+        <span class="menu-text">Paramètres</span>
+        <span class="menu-arrow material-icons">
+          {{ isSettingsSubmenuOpen ? 'expand_less' : 'expand_more' }}
+        </span>
+      </a>
+      <!-- Sous-menu des paramètres -->
+      <ul class="sub-menu" *ngIf="isSettingsSubmenuOpen">
+        <li>
+          <a routerLink="sessions" routerLinkActive="active">
+            <span class="menu-icon material-icons">event</span>
+            <span class="menu-text">Sessions</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="structures" routerLinkActive="active">
+            <span class="menu-icon material-icons">business</span>
+            <span class="menu-text">Structures</span>
+          </a>
+        </li>
+          <li>
+          <a routerLink="structures/services" routerLinkActive="active">
+            <span class="menu-icon material-icons">domain</span>
+            <span class="menu-text">Services</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="users" routerLinkActive="active">
+            <span class="menu-icon material-icons">people</span>
+            <span class="menu-text">Utilisateurs</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="roles" routerLinkActive="active">
+            <span class="menu-icon material-icons">assignment_ind</span>
+            <span class="menu-text">Rôles</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="permissions" routerLinkActive="active">
+            <span class="menu-icon material-icons">lock</span>
+            <span class="menu-text">Permissions</span>
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>

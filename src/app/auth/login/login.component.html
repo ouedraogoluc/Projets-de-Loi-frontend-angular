@@ -1,0 +1,40 @@
+<mat-card class="login-container">
+  <mat-card-header>
+    <mat-card-title>Connexion</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <form (ngSubmit)="onSubmit()">
+      <!-- Champ Nom d'utilisateur -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Votre email</mat-label>
+        <input
+          matInput
+          type="text"
+          [(ngModel)]="email"
+          name="email"
+          required
+        />
+      </mat-form-field>
+
+      <!-- Champ Mot de passe -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Mot de passe</mat-label>
+        <input
+          matInput
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          required
+        />
+      </mat-form-field>
+
+      <!-- Bouton de connexion -->
+      <button mat-raised-button color="primary" type="submit">Se connecter</button>
+    </form>
+
+    <!-- Message d'erreur -->
+    <div *ngIf="errorMessage" class="error-message">
+      <mat-error>{{ errorMessage }}</mat-error>
+    </div>
+  </mat-card-content>
+</mat-card>
